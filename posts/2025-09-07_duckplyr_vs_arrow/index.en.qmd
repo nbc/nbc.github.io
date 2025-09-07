@@ -1,0 +1,284 @@
+---
+title: "Comparison between arrow::to_arrow() and duckplyr for writing Parquet files"
+description: "`duckplyr` is a recent package that could improve the efficiency of writing Parquet files with `DuckDB` and `dplyr`."
+lang: en
+date: 2025-09-07
+categories: [R, duckdb, arrow]
+image: https://duckplyr.tidyverse.org/logo.png 
+draft: false
+---
+
+In this article, I will not discuss `duckplyr` in general, but only its use in the very specific case of writing a Parquet file from a `dplyr` and `duckdb` processing pipeline.
+
+A commonly recommended approach to write a Parquet file after using `dplyr::tbl` with `duckdb` is to use `arrow::to_arrow` with `arrow::write_dataset` or `arrow::write_parquet`:
+
+```{r}
+#| eval: false
+tbl(con, "read_parquet('geo.parquet')") |>
+  ...
+  arrow::to_arrow() |>
+  arrow::write_dataset("my_dataset")
+```
+
+While this syntax works and doesn't materialize data, the new [duckplyr](https://duckplyr.tidyverse.org/index.html) package offers a **much more efficient** alternative:
+
+```{r}
+#| eval: false
+con <- dbConnect(duckdb())
+
+tbl(con, "read_parquet('geo.parquet')") |>
+  ...
+  duckplyr::as_duckdb_tibble() |>             # <1>
+  duckplyr::compute_parquet("my_tbl.parquet") # <2>
+```
+
+1. [`duckplyr::as_duckdb_tibble`](https://duckplyr.tidyverse.org/reference/duckdb_tibble.html) converts the object returned by `tbl()` into a `duckplyr` objet
+2. [`duckplyr::compute_parquet`](https://duckplyr.tidyverse.org/reference/compute_parquet.html) writes the Parquet file
+
+These two lines work the same way as the arrow approach—without materializing the data—but thanks to tighter integration between the tools, the `duckplyr` engine handles `duckdb` objects far more efficiently.
+
+## A Quick Benchmark
+
+Here are the results from benchmarking three common methods (with full reproducible code below):
+
+- `with_arrow`: using `arrow::to_arrow()` + `write_dataset()`
+- `with_duckplyr`: using `duckplyr::as_duckdb_tibble()` + `compute_parquet()`
+- `with_copy_to`: using DuckDB’s native `COPY ... TO ...` as a baseline
+
+```{r}
+#| warning: false
+#| code-fold: true
+#| code-summary: "Show me the benchmark code"
+library(duckdb)
+library(dplyr)
+library(arrow)
+library(kableExtra)
+library(timemoir)
+
+if (!file.exists("geo.parquet")) {
+  download.file("https://static.data.gouv.fr/resources/sirene-geolocalise-parquet/20240107-143656/sirene2024-geo.parquet", "geo.parquet")
+}
+
+# Full DuckDB method
+with_copy_to <- function() {
+  con <- dbConnect(duckdb())
+  on.exit(dbDisconnect(con, shutdown = TRUE))
+
+  dbExecute(con, "COPY (FROM read_parquet('geo.parquet')) TO 'test.parquet' (FORMAT PARQUET, COMPRESSION ZSTD)")
+}
+
+# "Historical" version with Arrow
+with_arrow <- function() {
+  con <- dbConnect(duckdb())
+  on.exit(dbDisconnect(con, shutdown = TRUE))
+
+  tbl(con, "read_parquet('geo.parquet')") |>
+    arrow::to_arrow() |>
+    arrow::write_dataset('test', compression='zstd')
+}
+
+# Version using the new duckplyr package
+with_duckplyr <- function() {
+  con <- dbConnect(duckdb())
+  on.exit(dbDisconnect(con, shutdown = TRUE))
+
+  tbl(con, "read_parquet('geo.parquet')") |>
+    duckplyr::as_duckdb_tibble() |>
+    duckplyr::compute_parquet("my_tbl.parquet")
+}
+```
+
+```{r}
+#| label: output_benchmark
+#| cache: true
+res <- timemoir(
+  with_arrow(), 
+  with_copy_to(), 
+  with_duckplyr()
+)
+
+res |>
+  kableExtra::kable()
+plot(res)
+```
+
+---
+
+On the server I use, the `duckplyr` version is **9× faster** than the `arrow` version and uses **half the memory**, performing on par with pure DuckDB (for this very simple test case).
+
+## A Real-World Example
+
+Unfortunately, this example is not reproducible, as the data is not publicly available.
+
+The code performs a join on a vehicle table (7M rows) and a year table (50M rows) with vehicle events, followed by a second join on a small lookup table (a few hundred rows), and then adds aggregated columns:"
+
+```{r}
+#| warning: false
+#| code-fold: true
+#| code-summary: "Show me the code"
+#| eval: false
+library(dplyr)
+library(readxl)
+library(duckdb)
+library(tidyverse)
+library(lubridate)
+library(tictoc)
+library(glue)
+library(timemoir)
+
+arrow::set_cpu_count(4)
+
+con <- DBI::dbConnect(duckdb(), config=list(threads="4"))
+
+vehicule <- tbl(con, glue("read_parquet('vehicule.parquet')")) |>
+  select("id","date_mise_en_cir","energ","co2_theorique","puis_kw","poids_vide","crit_air","conso_reelle","co2_reel")
+
+annee <- tbl(con, glue("read_parquet('annee.parquet')")) |>
+  select("id","year","parc_01_01","parcm","km")
+
+read_xlsx("nomenclature_carburant_mai_2022.xlsx") |>
+  select(carbu_simpl,carbu_det,energ) |>
+  dbWriteTable(con, "grille_carbu", value = _, overwrite = TRUE)
+grille_carbu <- tbl(con, "grille_carbu")
+
+request <- vehicule %>%
+  right_join(annee, by = c("id")) %>%
+  left_join(grille_carbu, by = "energ") %>%
+  filter(year >= 2012) %>%
+  mutate(annee_mise_en_cir = year(date_mise_en_cir)) %>%
+  mutate(age = (as_date(paste0(year, "-01-01")) - date_mise_en_cir ) / 365.25) %>%
+  mutate(
+    poids_vide_tr = cut(poids_vide,
+                        breaks=c(-Inf,1000,1200,1500,1800,2000,Inf),
+                        include.lowest=TRUE, 
+                        labels=c("1 - moins de 1000 kg",
+                                 "2 - plus de 1 à 1,2 t",
+                                 "3 - plus de 1,2 à 1,5 t",
+                                 "4 - plus de 1,5 à 1,8 t",
+                                 "5 - plus de 1,8 à 2 t",
+                                 "6 - plus de 2 t"))
+  ) %>%
+  mutate(
+    age_tr = cut(age,
+                 breaks=c(-Inf,2,5,10,15,20,25,Inf),
+                 include.lowest=TRUE,
+                 labels=c("1 - moins de 2 ans",
+                          "2 - plus de 2 à 5 ans",
+                          "3 - plus de 5 à 10 ans",
+                          "4 - plus de 10 à 15 ans",
+                          "5 - plus de 15 à 20 ans",
+                          "6 - plus de 20 à 25 ans",
+                          "7 - plus de 25 ans"))
+  ) %>%
+  mutate(
+    co2_reel_tr = cut(co2_reel,
+                      breaks=c(-Inf,100,130,140,155,175,200,Inf),
+                      include.lowest=TRUE,
+                      labels=c("1 - moins de 123 g/km",
+                               "2 - plus de 123 à 138 g/km",
+                               "3 - plus de 138 à 165 g/km",
+                               "4 - plus de 165 à 190 g/km",
+                               "5 - plus de 190 à 213 g/km",
+                               "6 - plus de 213 à 226 g/km",
+                               "7 - plus de 226 g/km"))
+  ) %>%
+  mutate(
+    co2_reel_tr = ifelse(crit_air=="E","0 - véhicule électrique",co2_reel_tr),
+    co2_reel_tr = ifelse(is.na(co2_reel_tr),"NA - inconnu",co2_reel_tr)
+  ) %>%
+  mutate(
+    co2_theorique_tr = cut(co2_theorique,
+                           breaks=c(-Inf,123,138,165,190,213,226,Inf),
+                           include.lowest=TRUE, 
+                           labels=c("1 - moins de 123 g/km",
+                                    "2 - plus de 123 à 138 g/km",
+                                    "3 - plus de 138 à 165 g/km",
+                                    "4 - plus de 165 à 190 g/km",
+                                    "5 - plus de 190 à 213 g/km",
+                                    "6 - plus de 213 à 226 g/km",
+                                    "7 - plus de 226 g/km"))
+  ) %>%
+  mutate(
+    co2_theorique_tr = ifelse(crit_air=="E","0 - véhicule électrique",co2_theorique_tr),
+    co2_theorique_tr = ifelse(is.na(co2_theorique_tr),"NA - inconnu",co2_theorique_tr)
+  ) %>%
+  mutate(
+    puis_kw_tr = cut(puis_kw,
+                     breaks=c(-Inf,55,70,85,100,Inf),
+                     include.lowest=TRUE,
+                     labels=c("1 - moins de 55 kw",
+                              "2 - plus de 55 à 70 kw",
+                              "3 - plus de 70 à 85 kw",
+                              "4 - plus de 85 à 100 kw",
+                              "5 - plus de 100 kw")),
+
+  ) |>
+  mutate(
+    carbu_agreg = ifelse(carbu_det %in% c("Diesel","Biodiesel","Diesel HNR","Diesel HR"),"Diesel (y compris hybrides)","Essence et autres énergies"),
+    carbu_agreg2 = ifelse(carbu_simpl %in% c("Diesel","Essence"),"Diesel et Essence thermiques","Autres énergies")
+  )
+
+with_arrow <- function() {
+  request |>
+    arrow::to_arrow() |>
+    arrow::write_dataset("with_arrow_parquet")
+}
+
+with_sql <- function() {
+  sql <- request %>%
+    dbplyr::sql_render(con = con) |>
+    DBI::SQL()
+
+  dbExecute(con, glue::glue("COPY ({sql}) TO 'with_sql.parquet'"))
+}
+
+with_duckplyr <- function() {
+  request |>
+    duckplyr::as_duckdb_tibble() |>
+    duckplyr::compute_parquet("with_duckplyr.parquet")
+}
+
+res <- timemoir(with_duckplyr(), with_sql(), with_arrow())
+```
+
+```{r}
+#| echo: false
+res <- structure(list(fname = c("with_sql()", "with_arrow()", "with_duckplyr()"
+), duration = c(107.272, 139.577, 105.971), error = c(NA_character_, 
+NA_character_, NA_character_), start_mem = c(226600, 267668, 
+278896), max_mem = c(4019980, 29170352, 4025928), cpu_user = c(98.845, 
+148.501, 99.402), cpu_sys = c(6.63, 18.352, 4.748)), row.names = c(NA, 
+-3L), class = c("timemoir", "tbl_df", "tbl", "data.frame"))
+```
+
+Here are the results:
+
+```{r}
+#| label: output_benchmark_reel
+#| cache: true
+res |>
+  kableExtra::kable()
+plot(res)
+```
+
+The improvement in execution time is now around 30%, but the memory savings are roughly a factor of 7.
+
+## Conclusion
+
+Is `duckplyr` always this efficient? Let’s be honest: no, `duckplyr` isn’t always as efficient. In some cases I’ve tested, the performance gain is negligible—but I haven’t found a single case where `arrow` outperforms `duckplyr.`
+
+However, if your processing is time-consuming and/or memory-intensive, switching to `duckplyr` can be well worth it, especially since the conversion is straightforward.
+
+## Useful Links
+
+- [duckplyr documentation](https://duckplyr.tidyverse.org/articles/large.html)
+
+---
+
+::: {.callout-note collapse=true}
+## Session Info
+```{r}
+#| label: session_info
+devtools::session_info(pkgs = "attached")
+```
+:::

@@ -1,51 +1,51 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://nbc.github.io/en/links.html</loc>
-    <lastmod>2025-08-10T15:43:44.562Z</lastmod>
+    <loc>https://nbc.github.io/posts/2025-09-07_duckplyr_vs_arrow/index.html</loc>
+    <lastmod>2025-09-07T14:35:17.706Z</lastmod>
   </url>
   <url>
-    <loc>https://nbc.github.io/en/posts/2025-07-10-benchmark/index.html</loc>
-    <lastmod>2025-08-10T15:43:44.562Z</lastmod>
+    <loc>https://nbc.github.io/index.en.html</loc>
+    <lastmod>2025-09-06T18:35:20.311Z</lastmod>
   </url>
   <url>
-    <loc>https://nbc.github.io/en/index.html</loc>
-    <lastmod>2025-08-10T15:43:44.558Z</lastmod>
-  </url>
-  <url>
-    <loc>https://nbc.github.io/en/posts.html</loc>
-    <lastmod>2025-08-10T15:45:06.677Z</lastmod>
-  </url>
-  <url>
-    <loc>https://nbc.github.io/en/posts/2025-07-10-st_as_sf/index.html</loc>
-    <lastmod>2025-08-10T15:44:04.338Z</lastmod>
-  </url>
-  <url>
-    <loc>https://nbc.github.io/en/posts/2025-07-10-to_arrow_bad/index.html</loc>
-    <lastmod>2025-08-10T15:44:20.739Z</lastmod>
+    <loc>https://nbc.github.io/links.en.html</loc>
+    <lastmod>2025-09-06T18:35:20.311Z</lastmod>
   </url>
   <url>
     <loc>https://nbc.github.io/links.html</loc>
-    <lastmod>2025-08-10T15:42:09.342Z</lastmod>
+    <lastmod>2025-09-06T18:35:20.311Z</lastmod>
   </url>
   <url>
-    <loc>https://nbc.github.io/posts/2025-07-10-benchmark/index.html</loc>
-    <lastmod>2025-08-10T15:42:09.342Z</lastmod>
-  </url>
-  <url>
-    <loc>https://nbc.github.io/posts.html</loc>
-    <lastmod>2025-08-10T15:43:20.801Z</lastmod>
-  </url>
-  <url>
-    <loc>https://nbc.github.io/index.html</loc>
-    <lastmod>2025-08-10T15:42:09.342Z</lastmod>
+    <loc>https://nbc.github.io/posts/2025-07-10-benchmark/index.en.html</loc>
+    <lastmod>2025-09-06T18:35:20.315Z</lastmod>
   </url>
   <url>
     <loc>https://nbc.github.io/posts/2025-07-10-st_as_sf/index.html</loc>
-    <lastmod>2025-08-10T15:42:22.014Z</lastmod>
+    <lastmod>2025-09-06T18:35:20.319Z</lastmod>
   </url>
   <url>
-    <loc>https://nbc.github.io/posts/2025-07-10-to_arrow_bad/index.html</loc>
-    <lastmod>2025-08-10T15:42:36.959Z</lastmod>
+    <loc>https://nbc.github.io/posts/2025-09-07_duckplyr_vs_arrow/index.en.html</loc>
+    <lastmod>2025-09-07T14:34:09.733Z</lastmod>
+  </url>
+  <url>
+    <loc>https://nbc.github.io/posts/2025-07-10-st_as_sf/index.en.html</loc>
+    <lastmod>2025-09-06T18:35:20.319Z</lastmod>
+  </url>
+  <url>
+    <loc>https://nbc.github.io/posts/2025-07-10-benchmark/index.html</loc>
+    <lastmod>2025-09-06T18:35:20.315Z</lastmod>
+  </url>
+  <url>
+    <loc>https://nbc.github.io/posts.en.html</loc>
+    <lastmod>2025-09-06T18:35:20.315Z</lastmod>
+  </url>
+  <url>
+    <loc>https://nbc.github.io/posts.html</loc>
+    <lastmod>2025-09-06T18:35:20.315Z</lastmod>
+  </url>
+  <url>
+    <loc>https://nbc.github.io/index.html</loc>
+    <lastmod>2025-09-06T18:35:20.311Z</lastmod>
   </url>
 </urlset>
