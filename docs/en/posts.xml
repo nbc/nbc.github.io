@@ -6,15 +6,15 @@
       version="2.0">
 <channel>
 <title>duckdb, R and others</title>
-<link>https://nbc.github.io/en/posts.html</link>
-<atom:link href="https://nbc.github.io/en/posts.xml" rel="self" type="application/rss+xml"/>
+<link>/en/posts.html</link>
+<atom:link href="/en/posts.xml" rel="self" type="application/rss+xml"/>
 <description>Some notes, often on big data but not only</description>
-<generator>quarto-1.7.31</generator>
+<generator>quarto-1.8.25</generator>
 <lastBuildDate>Sat, 12 Jul 2025 00:00:00 GMT</lastBuildDate>
 <item>
   <title>From duckdb to st_to_sf</title>
   <dc:creator>Nicolas Chuche</dc:creator>
-  <link>https://nbc.github.io/en/posts/2025-07-10-st_as_sf/</link>
+  <link>/en/posts/2025-07-10-st_as_sf/</link>
   <description><![CDATA[ 
 
 
@@ -28,7 +28,7 @@
 </ol>
 <p>With recent versions of duckdb, the spatial extension, and the geoarrow package, you can now ask duckdb to produce data that can be directly reused by <code>geoarrow</code>:</p>
 <div class="cell">
-<div class="sourceCode cell-code" id="annotated-cell-1" style="background: #f1f3f5;"><pre class="sourceCode r code-annotation-code code-with-copy code-annotated"><code class="sourceCode r"><span id="annotated-cell-1-1"><span class="fu" style="color: #4758AB;
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="annotated-cell-1" style="background: #f1f3f5;"><pre class="sourceCode r code-annotation-code code-with-copy code-annotated"><code class="sourceCode r"><span id="annotated-cell-1-1"><span class="fu" style="color: #4758AB;
 background-color: null;
 font-style: inherit;">library</span>(geoarrow)</span>
 <span id="annotated-cell-1-2"><span class="fu" style="color: #4758AB;
@@ -112,7 +112,7 @@ font-style: inherit;">crs=</span><span class="fu" style="color: #4758AB;
 background-color: null;
 font-style: inherit;">st_crs</span>(<span class="dv" style="color: #AD0000;
 background-color: null;
-font-style: inherit;">2154</span>))</span><div class="code-annotation-gutter-bg"></div><div class="code-annotation-gutter"></div></code></pre></div>
+font-style: inherit;">2154</span>))</span><div class="code-annotation-gutter-bg"></div><div class="code-annotation-gutter"></div></code></pre></div></div>
 <div class="cell-annotation">
 <dl class="code-annotation-container-grid">
 <dt data-target-cell="annotated-cell-1" data-target-annotation="1">1</dt>
@@ -156,7 +156,7 @@ Projected CRS: RGF93 v1 / Lambert-93
 <div class="cell">
 <details class="code-fold">
 <summary>Show me the benchmark code</summary>
-<div class="sourceCode cell-code" id="cb2" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><span class="fu" style="color: #4758AB;
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><span class="fu" style="color: #4758AB;
 background-color: null;
 font-style: inherit;">library</span>(arrow)</span>
 <span id="cb2-2"><span class="fu" style="color: #4758AB;
@@ -476,11 +476,11 @@ background-color: null;
 font-style: inherit;">st_crs</span>(<span class="dv" style="color: #AD0000;
 background-color: null;
 font-style: inherit;">2154</span>))</span>
-<span id="cb2-76">}</span></code></pre></div>
+<span id="cb2-76">}</span></code></pre></div></div>
 </details>
 </div>
 <div class="cell">
-<div class="sourceCode cell-code" id="cb3" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1">res <span class="ot" style="color: #003B4F;
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1">res <span class="ot" style="color: #003B4F;
 background-color: null;
 font-style: inherit;">&lt;-</span> <span class="fu" style="color: #4758AB;
 background-color: null;
@@ -496,15 +496,15 @@ background-color: null;
 font-style: inherit;">with_get_query_aswkb</span>(),</span>
 <span id="cb3-5">  <span class="fu" style="color: #4758AB;
 background-color: null;
-font-style: inherit;">with_get_query_astxt</span>())</span></code></pre></div>
-<div class="sourceCode cell-code" id="cb4" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1">res <span class="sc" style="color: #5E5E5E;
+font-style: inherit;">with_get_query_astxt</span>())</span></code></pre></div></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1">res <span class="sc" style="color: #5E5E5E;
 background-color: null;
 font-style: inherit;">|&gt;</span></span>
 <span id="cb4-2">  kableExtra<span class="sc" style="color: #5E5E5E;
 background-color: null;
 font-style: inherit;">::</span><span class="fu" style="color: #4758AB;
 background-color: null;
-font-style: inherit;">kable</span>()</span></code></pre></div>
+font-style: inherit;">kable</span>()</span></code></pre></div></div>
 <div class="cell-output-display">
 <table class="caption-top table table-sm table-striped small">
 <colgroup>
@@ -567,13 +567,13 @@ font-style: inherit;">kable</span>()</span></code></pre></div>
 </tbody>
 </table>
 </div>
-<div class="sourceCode cell-code" id="cb5" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><span class="fu" style="color: #4758AB;
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><span class="fu" style="color: #4758AB;
 background-color: null;
-font-style: inherit;">plot</span>(res)</span></code></pre></div>
+font-style: inherit;">plot</span>(res)</span></code></pre></div></div>
 <div class="cell-output-display">
 <div>
 <figure class="figure">
-<p><img src="https://nbc.github.io/en/posts/2025-07-10-st_as_sf/index.en_files/figure-html/output_benchmark-1.png" class="img-fluid figure-img" width="672"></p>
+<p><img src="/en/posts/2025-07-10-st_as_sf/index.en_files/figure-html/output_benchmark-1.png" class="img-fluid figure-img" width="672"></p>
 </figure>
 </div>
 </div>
@@ -588,19 +588,19 @@ font-style: inherit;">plot</span>(res)</span></code></pre></div>
 <li><a href="https://github.com/duckdb/duckdb-spatial/issues/589">A geoarrow issue</a></li>
 </ul>
 <div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-1-contents" aria-controls="callout-1" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-1-contents" aria-controls="callout-1" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-Session Information
+<span class="screen-reader-only">Note</span>Session Information
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
 <div id="callout-1" class="callout-1-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <div class="cell">
-<div class="sourceCode cell-code" id="cb6" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1">devtools<span class="sc" style="color: #5E5E5E;
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1">devtools<span class="sc" style="color: #5E5E5E;
 background-color: null;
 font-style: inherit;">::</span><span class="fu" style="color: #4758AB;
 background-color: null;
@@ -608,7 +608,7 @@ font-style: inherit;">session_info</span>(<span class="at" style="color: #657422
 background-color: null;
 font-style: inherit;">pkgs =</span> <span class="st" style="color: #20794D;
 background-color: null;
-font-style: inherit;">"attached"</span>)</span></code></pre></div>
+font-style: inherit;">"attached"</span>)</span></code></pre></div></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>─ Session info ───────────────────────────────────────────────────────────────
  setting  value
@@ -655,14 +655,14 @@ font-style: inherit;">"attached"</span>)</span></code></pre></div>
   <category>arrow</category>
   <category>sf</category>
   <category>geoarrow</category>
-  <guid>https://nbc.github.io/en/posts/2025-07-10-st_as_sf/</guid>
+  <guid>/en/posts/2025-07-10-st_as_sf/</guid>
   <pubDate>Sat, 12 Jul 2025 00:00:00 GMT</pubDate>
   <media:content url="https://duckdb.org/images/logo-dl/DuckDB_Logo-horizontal.svg" medium="image" type="image/svg+xml"/>
 </item>
 <item>
   <title>Comparison between arrow::to_arrow() and duckplyr for writing Parquet files</title>
   <dc:creator>Nicolas Chuche</dc:creator>
-  <link>https://nbc.github.io/en/posts/2025-07-10-to_arrow_bad/</link>
+  <link>/en/posts/2025-07-10-to_arrow_bad/</link>
   <description><![CDATA[ 
 
 
@@ -670,7 +670,7 @@ font-style: inherit;">"attached"</span>)</span></code></pre></div>
 
 <p>A commonly recommended approach to write a Parquet file after using <code>dplyr::tbl</code> with <code>duckdb</code> is to use <code>arrow::to_arrow</code> with <code>arrow::write_dataset</code> or <code>arrow::write_parquet</code>:</p>
 <div class="cell">
-<div class="sourceCode cell-code" id="cb1" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><span class="fu" style="color: #4758AB;
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><span class="fu" style="color: #4758AB;
 background-color: null;
 font-style: inherit;">tbl</span>(con, <span class="st" style="color: #20794D;
 background-color: null;
@@ -691,11 +691,11 @@ font-style: inherit;">::</span><span class="fu" style="color: #4758AB;
 background-color: null;
 font-style: inherit;">write_dataset</span>(<span class="st" style="color: #20794D;
 background-color: null;
-font-style: inherit;">"my_dataset"</span>)</span></code></pre></div>
+font-style: inherit;">"my_dataset"</span>)</span></code></pre></div></div>
 </div>
 <p>While this syntax works, the new <a href="https://duckplyr.tidyverse.org/index.html">duckplyr</a> package offers a <strong>much more efficient</strong> alternative:</p>
 <div class="cell">
-<div class="sourceCode cell-code" id="annotated-cell-2" style="background: #f1f3f5;"><pre class="sourceCode r code-annotation-code code-with-copy code-annotated"><code class="sourceCode r"><span id="annotated-cell-2-1">con <span class="ot" style="color: #003B4F;
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="annotated-cell-2" style="background: #f1f3f5;"><pre class="sourceCode r code-annotation-code code-with-copy code-annotated"><code class="sourceCode r"><span id="annotated-cell-2-1">con <span class="ot" style="color: #003B4F;
 background-color: null;
 font-style: inherit;">&lt;-</span> <span class="fu" style="color: #4758AB;
 background-color: null;
@@ -724,7 +724,7 @@ font-style: inherit;">::</span><span class="fu" style="color: #4758AB;
 background-color: null;
 font-style: inherit;">compute_parquet</span>(<span class="st" style="color: #20794D;
 background-color: null;
-font-style: inherit;">"my_tbl.parquet"</span>)</span><div class="code-annotation-gutter-bg"></div><div class="code-annotation-gutter"></div></code></pre></div>
+font-style: inherit;">"my_tbl.parquet"</span>)</span><div class="code-annotation-gutter-bg"></div><div class="code-annotation-gutter"></div></code></pre></div></div>
 <div class="cell-annotation">
 <dl class="code-annotation-container-grid">
 <dt data-target-cell="annotated-cell-2" data-target-annotation="1">1</dt>
@@ -750,7 +750,7 @@ font-style: inherit;">"my_tbl.parquet"</span>)</span><div class="code-annotation
 <div class="cell">
 <details class="code-fold">
 <summary>Show me the benchmark code</summary>
-<div class="sourceCode cell-code" id="cb2" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><span class="fu" style="color: #4758AB;
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><span class="fu" style="color: #4758AB;
 background-color: null;
 font-style: inherit;">library</span>(duckdb)</span>
 <span id="cb2-2"><span class="fu" style="color: #4758AB;
@@ -918,11 +918,11 @@ background-color: null;
 font-style: inherit;">compute_parquet</span>(<span class="st" style="color: #20794D;
 background-color: null;
 font-style: inherit;">"my_tbl.parquet"</span>)</span>
-<span id="cb2-37">}</span></code></pre></div>
+<span id="cb2-37">}</span></code></pre></div></div>
 </details>
 </div>
 <div class="cell">
-<div class="sourceCode cell-code" id="cb3" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1">res <span class="ot" style="color: #003B4F;
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1">res <span class="ot" style="color: #003B4F;
 background-color: null;
 font-style: inherit;">&lt;-</span> <span class="fu" style="color: #4758AB;
 background-color: null;
@@ -936,15 +936,15 @@ font-style: inherit;">with_copy_to</span>(), </span>
 <span id="cb3-4">  <span class="fu" style="color: #4758AB;
 background-color: null;
 font-style: inherit;">with_duckplyr</span>()</span>
-<span id="cb3-5">)</span></code></pre></div>
-<div class="sourceCode cell-code" id="cb4" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1">res <span class="sc" style="color: #5E5E5E;
+<span id="cb3-5">)</span></code></pre></div></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1">res <span class="sc" style="color: #5E5E5E;
 background-color: null;
 font-style: inherit;">|&gt;</span></span>
 <span id="cb4-2">  kableExtra<span class="sc" style="color: #5E5E5E;
 background-color: null;
 font-style: inherit;">::</span><span class="fu" style="color: #4758AB;
 background-color: null;
-font-style: inherit;">kable</span>()</span></code></pre></div>
+font-style: inherit;">kable</span>()</span></code></pre></div></div>
 <div class="cell-output-display">
 <table class="caption-top table table-sm table-striped small">
 <colgroup>
@@ -998,13 +998,13 @@ font-style: inherit;">kable</span>()</span></code></pre></div>
 </tbody>
 </table>
 </div>
-<div class="sourceCode cell-code" id="cb5" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><span class="fu" style="color: #4758AB;
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><span class="fu" style="color: #4758AB;
 background-color: null;
-font-style: inherit;">plot</span>(res)</span></code></pre></div>
+font-style: inherit;">plot</span>(res)</span></code></pre></div></div>
 <div class="cell-output-display">
 <div>
 <figure class="figure">
-<p><img src="https://nbc.github.io/en/posts/2025-07-10-to_arrow_bad/index.en_files/figure-html/output_benchmark-1.png" class="img-fluid figure-img" width="672"></p>
+<p><img src="/en/posts/2025-07-10-to_arrow_bad/index.en_files/figure-html/output_benchmark-1.png" class="img-fluid figure-img" width="672"></p>
 </figure>
 </div>
 </div>
@@ -1023,19 +1023,19 @@ font-style: inherit;">plot</span>(res)</span></code></pre></div>
 </ul>
 <hr>
 <div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-1-contents" aria-controls="callout-1" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-1-contents" aria-controls="callout-1" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-Session Info
+<span class="screen-reader-only">Note</span>Session Info
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
 <div id="callout-1" class="callout-1-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <div class="cell">
-<div class="sourceCode cell-code" id="cb6" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1">devtools<span class="sc" style="color: #5E5E5E;
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1">devtools<span class="sc" style="color: #5E5E5E;
 background-color: null;
 font-style: inherit;">::</span><span class="fu" style="color: #4758AB;
 background-color: null;
@@ -1043,7 +1043,7 @@ font-style: inherit;">session_info</span>(<span class="at" style="color: #657422
 background-color: null;
 font-style: inherit;">pkgs =</span> <span class="st" style="color: #20794D;
 background-color: null;
-font-style: inherit;">"attached"</span>)</span></code></pre></div>
+font-style: inherit;">"attached"</span>)</span></code></pre></div></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>─ Session info ───────────────────────────────────────────────────────────────
  setting  value
@@ -1086,14 +1086,14 @@ font-style: inherit;">"attached"</span>)</span></code></pre></div>
   <category>R</category>
   <category>duckdb</category>
   <category>arrow</category>
-  <guid>https://nbc.github.io/en/posts/2025-07-10-to_arrow_bad/</guid>
+  <guid>/en/posts/2025-07-10-to_arrow_bad/</guid>
   <pubDate>Fri, 11 Jul 2025 00:00:00 GMT</pubDate>
   <media:content url="https://duckplyr.tidyverse.org/logo.png" medium="image" type="image/png"/>
 </item>
 <item>
   <title>Comparing DuckDB/Arrow Performance</title>
   <dc:creator>Nicolas Chuche</dc:creator>
-  <link>https://nbc.github.io/en/posts/2025-07-10-benchmark/</link>
+  <link>/en/posts/2025-07-10-benchmark/</link>
   <description><![CDATA[ 
 
 
@@ -1107,7 +1107,7 @@ font-style: inherit;">"attached"</span>)</span></code></pre></div>
 </ul>
 <p>In my articles, I will regularly use <a href="https://github.com/nbc/timemoir">timemoir</a>, written specifically for this type of comparison:</p>
 <div class="cell">
-<div class="sourceCode cell-code" id="cb1" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><span class="fu" style="color: #4758AB;
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><span class="fu" style="color: #4758AB;
 background-color: null;
 font-style: inherit;">library</span>(timemoir)</span>
 <span id="cb1-2"></span>
@@ -1146,15 +1146,15 @@ background-color: null;
 font-style: inherit;">test_function</span>(<span class="fl" style="color: #AD0000;
 background-color: null;
 font-style: inherit;">1e8</span>)</span>
-<span id="cb1-11">)</span></code></pre></div>
-<div class="sourceCode cell-code" id="cb2" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1">res <span class="sc" style="color: #5E5E5E;
+<span id="cb1-11">)</span></code></pre></div></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1">res <span class="sc" style="color: #5E5E5E;
 background-color: null;
 font-style: inherit;">|&gt;</span> </span>
 <span id="cb2-2">  kableExtra<span class="sc" style="color: #5E5E5E;
 background-color: null;
 font-style: inherit;">::</span><span class="fu" style="color: #4758AB;
 background-color: null;
-font-style: inherit;">kable</span>()</span></code></pre></div>
+font-style: inherit;">kable</span>()</span></code></pre></div></div>
 <div class="cell-output-display">
 <table class="caption-top table table-sm table-striped small">
 <colgroup>
@@ -1208,13 +1208,13 @@ font-style: inherit;">kable</span>()</span></code></pre></div>
 </tbody>
 </table>
 </div>
-<div class="sourceCode cell-code" id="cb3" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><span class="fu" style="color: #4758AB;
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><span class="fu" style="color: #4758AB;
 background-color: null;
-font-style: inherit;">plot</span>(res)</span></code></pre></div>
+font-style: inherit;">plot</span>(res)</span></code></pre></div></div>
 <div class="cell-output-display">
 <div>
 <figure class="figure">
-<p><img src="https://nbc.github.io/en/posts/2025-07-10-benchmark/index.en_files/figure-html/timemoir-1.png" class="img-fluid figure-img" width="672"></p>
+<p><img src="/en/posts/2025-07-10-benchmark/index.en_files/figure-html/timemoir-1.png" class="img-fluid figure-img" width="672"></p>
 </figure>
 </div>
 </div>
@@ -1222,19 +1222,19 @@ font-style: inherit;">plot</span>(res)</span></code></pre></div>
 <hr>
 <p>That said, these are not “true” rigorous benchmarks—well beyond the scope of this blog, but rather quick comparisons intended to provide a rough idea of relative performance.</p>
 <div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-1-contents" aria-controls="callout-1" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-1-contents" aria-controls="callout-1" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-Session Information
+<span class="screen-reader-only">Note</span>Session Information
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
 <div id="callout-1" class="callout-1-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <div class="cell">
-<div class="sourceCode cell-code" id="cb4" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1">devtools<span class="sc" style="color: #5E5E5E;
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1">devtools<span class="sc" style="color: #5E5E5E;
 background-color: null;
 font-style: inherit;">::</span><span class="fu" style="color: #4758AB;
 background-color: null;
@@ -1242,7 +1242,7 @@ font-style: inherit;">session_info</span>(<span class="at" style="color: #657422
 background-color: null;
 font-style: inherit;">pkgs =</span> <span class="st" style="color: #20794D;
 background-color: null;
-font-style: inherit;">"attached"</span>)</span></code></pre></div>
+font-style: inherit;">"attached"</span>)</span></code></pre></div></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>─ Session info ───────────────────────────────────────────────────────────────
  setting  value
@@ -1278,7 +1278,7 @@ font-style: inherit;">"attached"</span>)</span></code></pre></div>
 <a onclick="window.scrollTo(0, 0); return false;" id="quarto-back-to-top"><i class="bi bi-arrow-up"></i> Back to top</a> ]]></description>
   <category>R</category>
   <category>benchmark</category>
-  <guid>https://nbc.github.io/en/posts/2025-07-10-benchmark/</guid>
+  <guid>/en/posts/2025-07-10-benchmark/</guid>
   <pubDate>Thu, 10 Jul 2025 00:00:00 GMT</pubDate>
   <media:content url="https://duckdb.org/images/logo-dl/DuckDB_Logo-horizontal.svg" medium="image" type="image/svg+xml"/>
 </item>
