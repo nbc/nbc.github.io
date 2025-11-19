@@ -22,6 +22,15 @@ format:
       - brand
     css: styles.css
     toc: true
+    comments:
+      giscus: 
+        repo: nbc/nbc.github.io
+        repo-id: R_kgDOPLy-Cw
+        category: Announcements
+        category-id: DIC_kwDOPLy-C84Cx-sL
+        mapping: pathname
+        theme: light        
+        language: fr
 
 babelquarto:
   languagelinks: navbar
@@ -35,3 +44,10 @@ babelquarto:
 title-en: duckdb, R and others
 description-en: Some notes, often on big data but not only
 lang: fr
+
+babelquarto-en:
+  format:
+    html:
+      comments:
+        giscus:
+          language: en
