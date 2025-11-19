@@ -1,6 +1,7 @@
 ---
 title: "Some Links"
 lang: en
+comments: false
 ---
 
 Here are some miscellaneous links:

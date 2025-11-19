@@ -1,5 +1,6 @@
 ---
 title: "Duckdb, R et autres"
+comments: false
 ---
 
 Je ne suis pas statisticien mais en tant qu'informaticien, une (trop petite) partie de mon boulot est d'en aider à traiter des données relativement massives.

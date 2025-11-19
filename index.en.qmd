@@ -1,6 +1,7 @@
 ---
 title: "Duckdb, R and others"
 lang: en
+comments: false
 ---
 
 I’m not a statistician, but as a software guy, part of my job (sadly, a pretty small part) is helping statisticians wrangle fairly large datasets.

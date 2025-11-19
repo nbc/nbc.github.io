@@ -1,5 +1,6 @@
 ---
 title: "Quelques liens"
+comments: false
 ---
 
 Quelques liens en vracs :
